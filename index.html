@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>INSS Moçambique Portal (Redesign)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header" role="banner">
+    <div class="brand">
+      <img src="assets/logo.svg" alt="Logótipo INSS" class="logo" />
+      <div class="brand-text">
+        <h1>INSS Moçambique</h1>
+        <p>Portal de Segurança Social Moçambique</p>
+      </div>
+    </div>
+    <nav aria-label="Principal" class="main-nav">
+      <a href="#servicos">Serviços</a>
+      <a href="#documentos">Documentos</a>
+      <a href="#contactos">Contactos</a>
+    </nav>
+  </header>
+
+  <main id="content" class="container" role="main">
+    <section class="hero" aria-label="Destaques">
+      <div>
+        <h2>Segurança Social mais próxima de si</h2>
+        <p>Secção de Gestão de documentos de Untente.</p>
+        <a class="btn" href="#documentos">Ir para Documentos</a>
+      </div>
+    </section>
+
+    <section id="servicos" class="section">
+      <h3>Serviços</h3>
+      <div class="cards">
+        <article class="card">
+          <h4>Inscrição de Contribuinte</h4>
+          <p>Informação sobre como se inscrever, requisitos e prazos.</p>
+          <a href="#" class="link">Saber mais</a>
+        </article>
+        <article class="card">
+          <h4>Declaração de Remunerações</h4>
+          <p>Submissão de declarações e regularização de situações.</p>
+          <a href="#" class="link">Saber mais</a>
+        </article>
+        <article class="card">
+          <h4>Benefícios e Prestações</h4>
+          <p>Informação sobre categorias de benefícios e formulários.</p>
+          <a href="#" class="link">Saber mais</a>
+        </article>
+      </div>
+    </section>
+
+    <section id="documentos" class="section">
+      <div class="section-head">
+        <h3>Gestão de Documentos</h3>
+        <p>Guarde e organize documentos</p>
+
+      <div class="crud-toolbar" role="region" aria-label="Ferramentas de documentos">
+        <form id="uploadForm" class="upload-form" aria-label="Carregar novo documento">
+          <label for="fileInput" class="sr-only">Escolher ficheiro</label>
+          <input id="fileInput" type="file" aria-label="Escolher ficheiro para carregar" />
+          <input id="fileTags" type="text" placeholder="Tags (separadas por vírgula)" aria-label="Tags do documento" />
+          <button type="submit" class="btn">Adicionar</button>
+        </form>
+
+        <div class="filters">
+          <label for="searchInput" class="sr-only">Pesquisar</label>
+          <input id="searchInput" type="search" placeholder="Pesquisar por nome ou tag…" aria-label="Pesquisar documentos" />
+          <label for="sortSelect" class="sr-only">Ordenar</label>
+          <select id="sortSelect" aria-label="Ordenar por">
+            <option value="createdAt_desc">Mais recentes</option>
+            <option value="createdAt_asc">Mais antigos</option>
+            <option value="name_asc">Nome (A–Z)</option>
+            <option value="name_desc">Nome (Z–A)</option>
+            <option value="size_desc">Tamanho (maior)</option>
+            <option value="size_asc">Tamanho (menor)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="table-wrap" role="region" aria-label="Lista de documentos">
+        <table class="docs-table">
+          <thead>
+            <tr>
+              <th>Nome</th>
+              <th>Tags</th>
+              <th>Tipo</th>
+              <th>Tamanho</th>
+              <th>Criado</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody id="docsTbody" aria-live="polite" aria-busy="false">
+            <!-- preenchido via JS -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="contactos" class="section">
+      <h3>Contactos</h3>
+      <p>Este é um protótipo académico, sem relações oficiais. Para informação oficial, consulte o site do INSS.</p>
+      <ul>
+        <li>Telefone: +258 840000000</li>
+        <li>Email: info@INSS.gov.mz</li>
+        <li>Endereço: Maputo, Moçambique</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© 2025 INSS Moçambique (Prototipagem académica). Construído para demonstração de competências web.</p>
+  </footer>
+
+  <!-- Modais de acções -->
+  <dialog id="editDialog" aria-label="Editar documento">
+    <form method="dialog" class="dialog-form">
+      <h4>Editar Documento</h4>
+      <input type="hidden" id="editId" />
+      <label>Nome
+        <input id="editName" type="text" required />
+      </label>
+      <label>Tags (vírgulas)
+        <input id="editTags" type="text" />
+      </label>
+      <label>Substituir ficheiro (opcional)
+        <input id="editReplace" type="file" />
+      </label>
+      <menu>
+        <button class="btn-secondary" value="cancel">Cancelar</button>
+        <button class="btn" value="confirm">Guardar</button>
+      </menu>
+    </form>
+  </dialog>
+
+  <dialog id="previewDialog" aria-label="Pré-visualizar documento">
+    <div class="preview-wrap">
+      <header class="preview-head">
+        <h4 id="previewTitle">Pré-visualização</h4>
+        <button id="closePreview" class="icon-btn" aria-label="Fechar pré-visualização">×</button>
+      </header>
+      <div class="preview-body" id="previewBody">
+        <!-- Iframe/IMG por JS -->
+      </div>
+      <footer class="preview-actions">
+        <a id="downloadLink" class="btn" href="#" download>Transferir</a>
+      </footer>
+    </div>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
